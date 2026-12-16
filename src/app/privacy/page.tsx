@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { absoluteUrl } from "@/lib/site";
 import Link from "next/link";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
 import { BRAND } from "@/lib/content";
@@ -7,7 +8,7 @@ export const metadata: Metadata = {
   title: "Политика конфиденциальности",
   description:
     "Политика обработки персональных данных кондитерской СЛОЙ: какие данные мы собираем, зачем, как храним и какие права есть у пользователя.",
-  alternates: { canonical: "/privacy" },
+  alternates: { canonical: absoluteUrl("/privacy") },
 };
 
 const SECTIONS = [

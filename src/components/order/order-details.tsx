@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
@@ -37,7 +37,7 @@ const TRACK: { status: OrderStatus; label: string; hint: string }[] = [
   { status: "done", label: "Доставлен", hint: "Приятного аппетита" },
 ];
 
-function OrderSkeleton() {
+export function OrderSkeleton() {
   return (
     <div className="wrap pt-9 md:pt-12" aria-busy="true" aria-label="Загружаем заказ">
       <div className="skeleton h-4 w-36 rounded-full" />
@@ -51,12 +51,14 @@ function OrderSkeleton() {
   );
 }
 
-export function OrderDetails({ orderId }: { orderId: string }) {
+export function OrderDetails() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const hydrated = useOrdersStore((state) => state.hydrated);
   const applyConfig = useConstructorStore((state) => state.applyConfig);
+  const orderId = searchParams.get("id") ?? "";
 
-  // Next.js может передать динамический параметр как в декодированном, так и в URL-кодированном виде.
+  // Страховка от двойного кодирования номера в адресной строке.
   const decodedId = useMemo(() => {
     try {
       return decodeURIComponent(orderId).trim();
@@ -79,7 +81,7 @@ export function OrderDetails({ orderId }: { orderId: string }) {
         </span>
         <p className="eyebrow mt-6">Заказ не найден</p>
         <h1 className="mt-3 font-display text-[34px] leading-tight text-cocoa sm:text-[42px]">
-          Не нашли заказ № {decodedId}
+          Не нашли заказ{decodedId ? ` № ${decodedId}` : ""}
         </h1>
         <p className="mt-3 max-w-md text-[14.5px] leading-relaxed text-cocoa-soft">
           Заказы хранятся в браузере, в котором вы их оформляли. Если вы открыли ссылку

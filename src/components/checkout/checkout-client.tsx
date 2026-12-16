@@ -996,7 +996,7 @@ function CheckoutSuccess({
 
         <div className="mx-auto mt-8 flex max-w-4xl flex-col items-center justify-center gap-3 sm:flex-row">
           <Button asChild size="lg" className="h-13 w-full px-7 sm:w-auto">
-            <Link href={`/order/${encodeURIComponent(order.id)}`}>
+            <Link href={`/order?id=${encodeURIComponent(order.id)}`}>
               Открыть страницу заказа
               <ArrowRight className="size-[18px]" />
             </Link>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { absoluteUrl } from "@/lib/site";
 import Link from "next/link";
 import { ArrowRight, Heart, Leaf, Quote, ShieldCheck, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
   title: "О кондитерской",
   description:
     "СЛОЙ — небольшая кондитерская в Москве. С 2019 года печём торты на заказ из свежих продуктов, собираем вручную и доставляем в термобоксах. Познакомьтесь с командой и принципами.",
-  alternates: { canonical: "/about" },
+  alternates: { canonical: absoluteUrl("/about") },
 };
 
 const VALUE_ICONS = [Heart, Leaf, ShieldCheck, Sparkles];

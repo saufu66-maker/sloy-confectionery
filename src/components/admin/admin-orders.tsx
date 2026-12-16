@@ -260,7 +260,7 @@ function OrderDialog({
           <div className="flex flex-wrap items-center gap-2">
             <StatusSelect value={order.status} onChange={handleStatus} label={`Статус заказа ${order.id}`} />
             <Link
-              href={`/order/${encodeURIComponent(order.id)}`}
+              href={`/order?id=${encodeURIComponent(order.id)}`}
               target="_blank"
               className="inline-flex h-10 items-center gap-1.5 rounded-full border border-cocoa/15 px-4 text-[12.5px] font-semibold text-cocoa-soft transition-colors hover:border-cocoa/35 hover:text-cocoa"
             >

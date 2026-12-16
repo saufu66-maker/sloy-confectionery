@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { absoluteUrl } from "@/lib/site";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
   title: "Контакты",
   description:
     "Кондитерская СЛОЙ в Москве: ул. Малая Бронная, 12. Телефон +7 (495) 120-24-16, ежедневно с 09:00 до 21:00. Доставка по Москве в термобоксах и самовывоз.",
-  alternates: { canonical: "/contacts" },
+  alternates: { canonical: absoluteUrl("/contacts") },
 };
 
 const CONTACT_CARDS = [

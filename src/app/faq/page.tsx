@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { absoluteUrl } from "@/lib/site";
 import Link from "next/link";
 import { ArrowRight, MessageCircle, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
   title: "Вопросы и ответы",
   description:
     "Ответы на частые вопросы о заказе тортов в СЛОЙ: сроки, конструктор, аллергии, доставка, хранение, оплата, изменения в заказе и детские торты.",
-  alternates: { canonical: "/faq" },
+  alternates: { canonical: absoluteUrl("/faq") },
 };
 
 export default function FaqPage() {

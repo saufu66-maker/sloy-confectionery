@@ -7,11 +7,10 @@ import { Providers } from "@/components/providers";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { BRAND } from "@/lib/content";
-
-const siteUrl = "https://sloy.cake";
+import { SITE_URL, absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "СЛОЙ — кондитерская с конструктором тортов в Москве",
     template: "%s — СЛОЙ",
@@ -28,7 +27,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "ru_RU",
-    url: siteUrl,
+    url: absoluteUrl("/"),
     siteName: "СЛОЙ",
     title: "СЛОЙ — кондитерская с конструктором тортов",
     description: BRAND.description,
@@ -38,7 +37,7 @@ export const metadata: Metadata = {
     title: "СЛОЙ — кондитерская с конструктором тортов",
     description: BRAND.description,
   },
-  alternates: { canonical: "/" },
+  alternates: { canonical: absoluteUrl("/") },
   robots: { index: true, follow: true },
 };
 
